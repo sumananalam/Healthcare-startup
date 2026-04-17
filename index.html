@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EvoDoc Healthcare Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <nav class="navbar">
+            <h1 class="logo">🏥 EvoDoc Healthcare</h1>
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showPortal('receptionist')">👩‍⚕️ Receptionist Portal</button>
+                <button class="nav-btn" onclick="showPortal('doctor')">👨‍⚕️ Doctor Portal</button>
+            </div>
+        </nav>
+
+        <!-- Receptionist Portal -->
+        <div id="receptionistPortal" class="portal active">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('intake')">📝 Patient Intake Form</button>
+                <button class="tab-btn" onclick="showTab('appointment')">📅 Register Appointment</button>
+                <button class="tab-btn" onclick="showTab('appointmentsList')">📋 Appointments List</button>
+            </div>
+
+            <!-- Patient Intake Form -->
+            <div id="intake" class="tab-content active">
+                <div class="card">
+                    <h2>Patient Intake Form</h2>
+                    <form id="patientForm">
+                        <div class="form-section">
+                            <h3>Personal Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Full Name *</label>
+                                    <input type="text" id="fullName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Date of Birth *</label>
+                                    <input type="date" id="dob" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Gender</label>
+                                    <select id="gender">
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Contact Number *</label>
+                                    <input type="tel" id="contactNumber" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Emergency Contact</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Emergency Contact Name & Number *</label>
+                                    <input type="text" id="emergencyContact" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Medical Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Blood Group</label>
+                                    <select id="bloodGroup">
+                                        <option value="">Select</option>
+                                        <option>A+</option><option>A-</option>
+                                        <option>B+</option><option>B-</option>
+                                        <option>O+</option><option>O-</option>
+                                        <option>AB+</option><option>AB-</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Allergies</label>
+                                    <textarea id="allergies" rows="2"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Chronic Conditions</label>
+                                    <textarea id="chronicConditions" rows="2"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Current Medications</label>
+                                    <textarea id="medications" rows="2"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary">💾 Save Patient</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Register Appointment -->
+            <div id="appointment" class="tab-content">
+                <div class="card">
+                    <h2>Register Appointment</h2>
+                    <form id="appointmentForm">
+                        <div class="form-group">
+                            <label>Patient *</label>
+                            <select id="patientSelect" required>
+                                <option value="">Select or search patient</option>
+                            </select>
+                            <small>or <a href="#" onclick="showTab('intake'); return false;">Register new patient first</a></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Select Doctor *</label>
+                            <select id="doctorSelect" required>
+                                <option value="">Select doctor</option>
+                            </select>
+                            <span id="availability" class="availability"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Date & Time *</label>
+                            <input type="datetime-local" id="appointmentDateTime" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Appointment Type *</label>
+                            <select id="appointmentType" required>
+                                <option value="General Checkup">General Checkup</option>
+                                <option value="Follow-up">Follow-up</option>
+                                <option value="Emergency">Emergency</option>
+                                <option value="Consultation">Consultation</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Notes</label>
+                            <textarea id="appointmentNotes" rows="3"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary">✅ Confirm Booking</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Appointments List -->
+            <div id="appointmentsList" class="tab-content">
+                <div class="card">
+                    <h2>Appointments List</h2>
+                    <div class="filters">
+                        <input type="date" id="filterDate" placeholder="Filter by date">
+                        <select id="filterDoctor">
+                            <option value="">All Doctors</option>
+                        </select>
+                        <select id="filterStatus">
+                            <option value="">All Status</option>
+                            <option value="scheduled">Scheduled</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                        <input type="text" id="searchPatient" placeholder="Search by patient name">
+                        <button onclick="loadAppointments()" class="btn-secondary">🔍 Search</button>
+                    </div>
+                    <div id="appointmentsTable"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doctor Portal -->
+        <div id="doctorPortal" class="portal">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showDoctorTab('dashboard')">📊 Dashboard</button>
+                <button class="tab-btn" onclick="showDoctorTab('doctorAppointments')">📅 My Appointments</button>
+            </div>
+
+            <!-- Dashboard -->
+            <div id="dashboard" class="tab-content active">
+                <div class="card">
+                    <h2>Doctor Dashboard</h2>
+                    <div id="doctorInfo" class="doctor-info"></div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Today's Appointments</h3>
+                            <p id="todayCount" class="stat-number">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>This Week</h3>
+                            <p id="weekCount" class="stat-number">0</p>
+                        </div>
+                    </div>
+                    <div class="recent-activity">
+                        <h3>Recent Patient Activity</h3>
+                        <div id="recentActivity"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctor Appointments -->
+            <div id="doctorAppointments" class="tab-content">
+                <div class="card">
+                    <h2>My Appointments</h2>
+                    <div class="filters">
+                        <input type="date" id="docFilterDate">
+                        <select id="docFilterStatus">
+                            <option value="">All Status</option>
+                            <option value="scheduled">Upcoming</option>
+                            <option value="completed">Past</option>
+                        </select>
+                        <input type="text" id="docSearchPatient" placeholder="Search patient">
+                        <button onclick="loadDoctorAppointments()" class="btn-secondary">Search</button>
+                    </div>
+                    <div id="doctorAppointmentsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient Details Modal -->
+    <div id="patientModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="patientDetails"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
